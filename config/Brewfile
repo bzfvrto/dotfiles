@@ -1,0 +1,31 @@
+# Dotfiles Brewfile
+# Install with: brew bundle --file=~/.dotfiles/main/Brewfile
+
+# Core tools
+brew "git"
+brew "node"
+brew "php"
+brew "composer"
+brew "yarn"
+brew "imagemagick"
+cask "temurin@25"
+
+# ZSH
+brew "zsh-autosuggestions"
+
+# Utils & Modern cli tool
+brew "jq"
+brew "awk"
+brew "fd"
+brew "fnm"
+brew "direnv"
+
+# DevOps
+brew "ansible"
+cask "docker-desktop"
+tap "hashicorp/tap"
+brew "hashicorp/tap/terraform"
+
+# Work
+cask "zulu@8"
+brew "maven"

@@ -1,0 +1,28 @@
+# Source: https://github.com/freekmurze/dotfiles/blob/main/home/.aliases
+# VS Code
+alias vscode='code "`pwd`"'
+
+# IP addresses
+alias ip="curl https://ipinfo.io/json ; echo"
+alias ip-v6="curl ifconfig.me/ip ; echo"
+alias localip="ipconfig getifaddr en0"
+alias localip-all="ifconfig -a | grep -o 'inet6\? \(addr:\)\?\s\?\(\(\([0-9]\+\.\)\{3\}[0-9]\+\)\|[a-fA-F0-9:]\+\)' | awk '{ sub(/inet6? (addr:)? ?/, \"\"); print }'"
+alias reloaddns="dscacheutil -flushcache && sudo killall -HUP mDNSResponder"
+
+# PHP
+alias cfresh="rm -rf vendor/ composer.lock && composer i"
+alias test="pest --no-coverage"
+
+# JS
+alias nfresh="rm -rf node_modules/ package-lock.json && npm install"
+
+# Git
+alias gitlog="git log --oneline --decorate --color"
+
+# Utils
+# Recursively delete `.DS_Store` files
+# src: https://github.com/mathiasbynens/dotfiles/blob/main/.aliases
+alias cleanup="find . -type f -name '*.DS_Store' -ls -delete"
+
+# Print each PATH entry on a separate line
+alias path='echo -e ${PATH//:/\\n}'

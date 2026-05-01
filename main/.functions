@@ -1,0 +1,42 @@
+# Create a new directory and enter it
+function mkd() {
+   mkdir -p "$@" && cd "$@"
+}
+
+# Determine size of a file or total size of a directory
+# src: https://github.com/mathiasbynens/dotfiles/blob/main/.functions
+function fs() {
+	local arg="-sh"
+    # Test GNU (Linux) or BSD (MacOS)
+    du -b /dev/null > /dev/null 2>&1 && arg="-sbh"
+
+    if [[ -n "$@" ]]; then
+        du $arg -- "$@"
+    else
+        # (D) include cached files, (N) avoid error when dir is empty
+        du $arg *(DN)
+    fi
+}
+
+# All the dig info
+function digga() {
+	dig +nocmd "$1" any +multiline +answer
+}
+
+# Git
+
+# Show the diff of everything you haven't pushed yet.
+# src: https://github.com/holman/dotfiles/blob/master/bin/git-unpushed
+function unpushed() {
+    branch=$(git rev-parse --abbrev-ref HEAD)
+    git diff origin/$branch..HEAD
+}
+
+# Laravel
+function scheduler() {
+   while :; do
+      php artisan schedule:run
+      echo "Sleeping 60 seconds..."
+      sleep 60
+   done
+}
